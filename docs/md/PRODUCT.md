@@ -20,9 +20,9 @@ Explain the app's existing objective and features, and offer iPhone and Android 
 
 ## Capabilities and Constraints
 
-English, neutral Latin American Spanish, and Brazilian Portuguese. The main address follows supported browser languages and otherwise uses English. Direct language addresses are stable. The canonical custom domain is mariacecilia.app, with www redirecting to the apex. No backend, analytics, contact form, or pricing.
+English, neutral Latin American Spanish, and Brazilian Portuguese. The main address follows supported browser languages and otherwise uses English. Direct language addresses are stable. The canonical custom domain is mariacecilia.app, with www redirecting to the apex. No backend, analytics, contact form, or pricing. A privacy policy page in each language states only facts the owner verified on 2026-11-29, for the App Store privacy policy requirement.
 
-Cecilia supports period and daily observation logging, daily fertility guidance, a calendar, temperature charts, and calendar/symptothermal methods. Forecasts are not a contraceptive guarantee. Copy must preserve the app's existing disclaimer and must not invent clinical accuracy, pricing, or privacy claims.
+Cecilia supports period and daily observation logging, daily fertility guidance, a calendar, temperature charts, and calendar/symptothermal methods. Forecasts are not a contraceptive guarantee. Copy must preserve the app's existing disclaimer and must not invent clinical accuracy, pricing, or privacy claims; privacy statements appear only in the owner-verified privacy policy.
 
 The lead headline is “Seu ciclo. Seus planos.”, immediately followed by “Para mulheres que querem engravidar e mulheres que buscam planejamento familiar.” The explicit goal options remain “Quero engravidar” and “Quero fazer o meu planejamento familiar”; the latter supports family planning through fertility-awareness methods. Both goals receive equal prominence. Forecast limitations remain next to avoidance; the site makes no contraceptive guarantees, clinical-validation claims, or improved-conception-rate claims. Goal changes preserve the underlying forecast and may be made later in Settings.
 

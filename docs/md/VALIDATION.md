@@ -2,6 +2,12 @@
 
 Each section records what was checked on the date in its heading and is not updated afterwards; `docs/md/PRODUCT.md` names the current releases.
 
+## November 29, 2026: privacy policy pages
+
+Added a privacy policy at `/en/privacy/`, `/es/privacy/`, and `/pt/privacy/`, requested by the owner for the App Store privacy policy requirement. The text states only the owner-verified facts: effective date, data controller and contact, collected data, purpose, what Cecilia does not do, service providers, security, retention and in-app deletion, rights under Brazil's General Data Protection Law (LGPD), the reused medical disclaimer, and changes. The product footer and the medical disclaimer link to the policy; the sitemap, canonical and alternate-language metadata, and language links cover all three pages. The live site redirects a no-slash locale address to its trailing-slash form with HTTP 308, so the trailing-slash addresses are canonical.
+
+The new Gherkin scenarios and unit tests were written first; the unit run failed on the missing policy module before the implementation. The full `./sh/validate.sh github-pages` gate passed 85 tests: 56 unit, 2 adapter integration, 8 behavior, 18 browser, and 1 smoke. Browser cases check all six policy layouts for accessibility, overflow, metadata, contact links, and visible list markers. Visual review found a missing space after the effective-date label and missing list bullets; both were fixed and covered by browser assertions. `npm run test:coverage` measured 100% logic coverage, and `npx eslint logic state types astro.config.mjs --rule 'complexity:[error,0]' --format json` measured maximum touched-function complexity 3. Eighteen gallery captures were refreshed. This change is not published; the live policy addresses return 404 until the next deploy.
+
 ## November 10, 2026: professional platform download badges
 
 Replaced the large plum native buttons with matching compact dark badges, translated download labels, and local Apple/Android icons. One shared component renders the hero and detailed testing controls; invitation destinations and installation instructions are preserved. Font Awesome Free 7.3.1 vector attribution comments are retained.

@@ -1,7 +1,7 @@
 # Cecilia website
 
 - `astro.config.mjs` — static website configuration.
-- `logic/` — product content, site settings, and language selection.
+- `logic/` — product and privacy policy content, site settings, and language selection.
 - `state/` — Astro pages, shared components, styles, and the browser adapter.
 - `types/` — shared TypeScript contracts.
 - `public/` — app screenshots, icon, platform badge glyphs (`public/icons/`, Font Awesome Free 7.3.1, CC BY 4.0), asset provenance, and font license.

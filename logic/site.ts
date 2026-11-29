@@ -13,3 +13,10 @@ export const SITE = {
   iosInvite: 'https://testflight.apple.com/join/eztgqFh6',
   androidInvite: 'https://appdistribution.firebase.dev/i/650e791b9c851d73',
 } as const;
+// Owner-verified privacy policy facts (2026-11-29); every locale reads them here.
+export const PRIVACY = {
+  path: 'privacy/',
+  controller: 'Pedro Moy',
+  contact: 'phrmoy@gmail.com',
+  effective: '2026-11-29',
+} as const;

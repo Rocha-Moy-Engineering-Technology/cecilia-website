@@ -1,0 +1,15 @@
+---
+import PrivacyPage from '../../../components/PrivacyPage.astro';
+import { content } from '../../../../../../logic/content';
+import { privacy } from '../../../../../../logic/privacy';
+import { LOCALES } from '../../../../../../logic/site';
+export function getStaticPaths() {
+  return LOCALES.map((locale) => ({
+    params: { locale },
+    props: { locale, copy: content[locale], policy: privacy[locale] },
+  }));
+}
+const { locale, copy, policy } = Astro.props;
+---
+
+<PrivacyPage locale={locale} copy={copy} policy={policy} />

@@ -72,3 +72,28 @@ export interface ProductContent {
   disclaimer: string;
   footer: string;
 }
+// A string is one paragraph; an array of strings is one bulleted list.
+export type PolicyBlock = string | readonly string[];
+export type PrivacySectionId =
+  | 'controller'
+  | 'collected'
+  | 'purpose'
+  | 'limits'
+  | 'providers'
+  | 'security'
+  | 'retention'
+  | 'rights'
+  | 'medical'
+  | 'changes';
+export interface PrivacySection {
+  id: PrivacySectionId;
+  heading: string;
+  blocks: readonly PolicyBlock[];
+}
+export interface PrivacyContent {
+  title: string;
+  description: string;
+  effectiveLabel: string;
+  intro: string;
+  sections: readonly PrivacySection[];
+}

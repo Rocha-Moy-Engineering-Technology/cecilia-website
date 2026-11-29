@@ -15,7 +15,8 @@
         margin: 40px auto;
         padding: 0 24px;
       }
-      h1 {
+      h1,
+      h2 {
         color: #8c4f6b;
       }
       section {
@@ -43,25 +44,30 @@
   <body>
     <h1>Cecilia product website</h1>
     <p>
-      Production-build evidence captured on November 10, 2026. Each language is
-      shown on desktop and mobile, with closed and keyboard-expanded FAQ states.
+      Production-build evidence captured on November 29, 2026. Each language is
+      shown on desktop and mobile: the product page with closed and
+      keyboard-expanded FAQ states, and the privacy policy page.
     </p>
     <p>
-      43 website tests passed: 25 unit, 2 adapter integration, 4 behavior, 11
-      browser, and 1 smoke. All six layouts passed automated accessibility,
-      keyboard, overflow, image-loading, and runtime checks. Unit logic coverage
-      is 100%; maximum measured source function complexity is 3.
+      85 website tests passed: 56 unit, 2 adapter integration, 8 behavior, 18
+      browser, and 1 smoke. All twelve layouts passed automated accessibility,
+      overflow, and runtime checks. Unit logic coverage is 100%; maximum
+      measured source function complexity is 3.
     </p>
     <p>
-      Traceability: tests/bdd/features/product.feature;
-      tests/e2e/product.spec.ts (A1.1/A1.5), tests/smoke/startup.spec.ts, and
-      the unit/integration tests. Full-page captures cover navigation, web-app
+      Traceability: tests/bdd/features/product.feature and
+      tests/bdd/features/privacy.feature; tests/e2e/product.spec.ts (A1.1/A1.5),
+      tests/e2e/privacy.spec.ts (A1.6), tests/smoke/startup.spec.ts, and the
+      unit/integration tests. Product captures cover navigation, web-app
       actions, Today/Calendar/Chart examples, observations, methods, platform
-      availability, FAQ, disclaimer, and footer. Browser-language entry, stable
-      locale links, and the no-JavaScript fallback are exercised by the
-      A1.2/A1.3 browser cases. Example cycle data in app screenshots is
-      illustrative.
+      availability, FAQ, disclaimer with its privacy policy link, and footer.
+      Privacy captures cover the effective date, every policy section, contact
+      links, the reused medical disclaimer, and the footer link marked as the
+      current page. Browser-language entry, stable locale links, and the
+      no-JavaScript fallback are exercised by the A1.2/A1.3 browser cases.
+      Example cycle data in app screenshots is illustrative.
     </p>
+    <h2>Product page</h2>
     <section>
       <figure>
         <figcaption>en · 1440px · FAQ closed</figcaption>
@@ -168,6 +174,63 @@
           ><img
             src="png/product-pt-390-root.png"
             alt="Cecilia product website in pt, 390px, FAQ expanded"
+            loading="lazy"
+        /></a>
+      </figure>
+    </section>
+    <h2>Privacy policy</h2>
+    <section>
+      <figure>
+        <figcaption>en · 1440px · privacy policy</figcaption>
+        <a href="png/privacy-en-1440-root.png"
+          ><img
+            src="png/privacy-en-1440-root.png"
+            alt="Cecilia privacy policy in en, 1440px"
+            loading="lazy"
+        /></a>
+      </figure>
+      <figure>
+        <figcaption>en · 390px · privacy policy</figcaption>
+        <a href="png/privacy-en-390-root.png"
+          ><img
+            src="png/privacy-en-390-root.png"
+            alt="Cecilia privacy policy in en, 390px"
+            loading="lazy"
+        /></a>
+      </figure>
+      <figure>
+        <figcaption>es · 1440px · privacy policy</figcaption>
+        <a href="png/privacy-es-1440-root.png"
+          ><img
+            src="png/privacy-es-1440-root.png"
+            alt="Cecilia privacy policy in es, 1440px"
+            loading="lazy"
+        /></a>
+      </figure>
+      <figure>
+        <figcaption>es · 390px · privacy policy</figcaption>
+        <a href="png/privacy-es-390-root.png"
+          ><img
+            src="png/privacy-es-390-root.png"
+            alt="Cecilia privacy policy in es, 390px"
+            loading="lazy"
+        /></a>
+      </figure>
+      <figure>
+        <figcaption>pt · 1440px · privacy policy</figcaption>
+        <a href="png/privacy-pt-1440-root.png"
+          ><img
+            src="png/privacy-pt-1440-root.png"
+            alt="Cecilia privacy policy in pt, 1440px"
+            loading="lazy"
+        /></a>
+      </figure>
+      <figure>
+        <figcaption>pt · 390px · privacy policy</figcaption>
+        <a href="png/privacy-pt-390-root.png"
+          ><img
+            src="png/privacy-pt-390-root.png"
+            alt="Cecilia privacy policy in pt, 390px"
             loading="lazy"
         /></a>
       </figure>

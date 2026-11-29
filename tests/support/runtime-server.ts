@@ -5,10 +5,14 @@ import { isAbsolute, join } from 'node:path';
 import { once } from 'node:events';
 import { expect, type Page } from '@playwright/test';
 import getPort from 'get-port';
-import { SITE } from '../../logic/site';
+import { LOCALES, SITE } from '../../logic/site';
+import { localePath, privacyPath } from '../../logic/language';
 
 export function htmlRoutes(): readonly string[] {
-  return ['/en/', '/es/', '/pt/'];
+  return LOCALES.flatMap((locale) => [
+    localePath(locale, '/'),
+    privacyPath(locale, '/'),
+  ]);
 }
 
 export async function assertSite(baseURL: string): Promise<void> {
@@ -65,7 +69,9 @@ export async function withRuntime<T>(
 ): Promise<T> {
   const port = await grabPort();
   let output = '';
-  const child = spawn('npm', ['run', 'start'], {
+  // Each test owns its port and process group, so parallel workers opt out of
+  // Astro's one-preview-per-project lock file.
+  const child = spawn('npm', ['run', 'start', '--', '--ignore-lock'], {
     detached: true,
     env: { ...process.env, PORT: String(port), ASTRO_PREVIEW_BACKGROUND: '1' },
     stdio: ['ignore', 'pipe', 'pipe'],

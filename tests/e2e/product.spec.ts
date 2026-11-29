@@ -1,9 +1,10 @@
-// Proves tests/bdd/features/product.feature and SDOC A1.1-A1.5.
+// Proves tests/bdd/features/product.feature and SDOC A1.1-A1.6.
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { captureRoute, withRuntime } from '../support/runtime-server';
 import { SITE } from '../../logic/site';
 import { content } from '../../logic/content';
+import { privacy } from '../../logic/privacy';
 
 for (const locale of ['en', 'es', 'pt']) {
   for (const width of [1440, 390]) {
@@ -63,6 +64,21 @@ for (const locale of ['en', 'es', 'pt']) {
         await expect(page.locator('[data-ios-setup]')).toHaveText(
           content[locale as keyof typeof content].beta.iosSetup
         );
+        // A1.6: the footer and the medical disclaimer both link to the policy.
+        const policyLinks = page.locator('[data-privacy-link]');
+        await expect(policyLinks).toHaveCount(2);
+        for (const link of await policyLinks.all()) {
+          await expect(link).toHaveAttribute('href', `/${locale}/privacy/`);
+          await expect(link).toHaveText(
+            privacy[locale as keyof typeof privacy].title
+          );
+        }
+        await expect(
+          page.locator('.disclaimer [data-privacy-link]')
+        ).toHaveCount(1);
+        await expect(
+          page.locator('.site-footer [data-privacy-link]')
+        ).toHaveCount(1);
         await captureRoute(page, `product-${locale}-${width}-closed`, '/');
         for (const link of await page.locator('.section-nav a').all()) {
           const hash = await link.getAttribute('href');

@@ -1,16 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { content } from '../../logic/content';
 import { LOCALES, SITE } from '../../logic/site';
-
-function shape(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(shape);
-  if (typeof value === 'object' && value !== null) {
-    return Object.fromEntries(
-      Object.entries(value).map(([key, item]) => [key, shape(item)])
-    );
-  }
-  return typeof value;
-}
+import { shape } from './support/shape';
 
 describe('complete localized product content (A1.1)', () => {
   test.each(LOCALES)(

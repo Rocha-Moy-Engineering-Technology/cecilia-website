@@ -1,0 +1,17 @@
+---
+import { policyText } from '../../../../logic/privacy';
+import { PRIVACY } from '../../../../logic/site';
+interface Props {
+  text: string;
+}
+const parts = policyText(Astro.props.text);
+---
+
+{
+  parts.map((part, index) => (
+    <>
+      {index > 0 && <a href={`mailto:${PRIVACY.contact}`}>{PRIVACY.contact}</a>}
+      {part}
+    </>
+  ))
+}

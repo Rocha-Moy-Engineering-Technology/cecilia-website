@@ -103,7 +103,7 @@ p {
   text-decoration: none;
   padding-block: 12px;
 }
-.section-nav a[href='#beta'] {
+.section-nav a[href$='#beta'] {
   color: var(--plum);
   font-weight: 700;
 }
@@ -551,10 +551,68 @@ h3 {
   font-size: 13px;
   color: var(--muted);
 }
-.site-footer > span {
+.footer-legal {
+  display: flex;
+  align-items: center;
+  gap: 24px;
   margin-left: auto;
   font-size: 12px;
   color: var(--muted);
+}
+.footer-legal a,
+.disclaimer-privacy a {
+  color: var(--plum);
+  font-weight: 700;
+}
+.disclaimer .disclaimer-privacy {
+  margin-top: 8px;
+}
+.policy {
+  max-width: 760px;
+  padding-block: 56px 88px;
+}
+.policy h1 {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+}
+.policy-effective {
+  margin-top: 16px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.policy-intro {
+  margin-top: 20px;
+  font-size: 19px;
+}
+.policy section {
+  margin-top: 44px;
+}
+.policy h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  margin-bottom: 12px;
+}
+.policy section p + p,
+.policy section ul + p,
+.policy section p + ul {
+  margin-top: 12px;
+}
+.policy ul {
+  margin: 0;
+  padding-left: 1.3em;
+  list-style: disc;
+}
+.policy li::marker {
+  color: var(--plum);
+}
+.policy li {
+  line-height: 1.7;
+}
+.policy li + li {
+  margin-top: 6px;
+}
+.policy a {
+  color: var(--plum);
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 @media (max-width: 1100px) {
   .wrap {
@@ -750,9 +808,13 @@ h3 {
   .site-footer p {
     width: calc(100% - 140px);
   }
-  .site-footer > span {
+  .footer-legal {
     margin-left: 0;
     width: 100%;
+    justify-content: space-between;
+  }
+  .policy {
+    padding-block: 32px 60px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

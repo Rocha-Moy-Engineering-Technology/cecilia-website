@@ -1,0 +1,105 @@
+---
+import '@fontsource/nunito-sans/latin-400.css';
+import '@fontsource/nunito-sans/latin-600.css';
+import '@fontsource/nunito-sans/latin-700.css';
+import '@fontsource/nunito-sans/latin-800.css';
+import '../styles/global.css';
+import { LOCALES, LANGUAGE_NAMES, SITE } from '../../../../logic/site';
+import { localePath, privacyPath } from '../../../../logic/language';
+import { privacy } from '../../../../logic/privacy';
+import type { Locale, ProductContent } from '../../../../types/site';
+interface Props {
+  locale: Locale;
+  copy: ProductContent;
+  title: string;
+  description: string;
+  // Base-prefixed address of this page in each language.
+  path: (language: Locale) => string;
+  xDefault: string;
+  // Prefix for the product section anchors; empty on the product page itself.
+  sectionBase: string;
+}
+const { locale, copy, title, description, path, xDefault, sectionBase } =
+  Astro.props;
+const base = import.meta.env.BASE_URL;
+const canonical = `${SITE.origin}${path(locale)}`;
+const policyHref = privacyPath(locale, base);
+---
+
+<!doctype html>
+<html lang={copy.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#FBF7F2" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href={`${base}icon.png`} />
+    <link rel="canonical" href={canonical} />
+    {
+      LOCALES.map((language) => (
+        <link
+          rel="alternate"
+          hreflang={language === 'pt' ? 'pt-BR' : language}
+          href={`${SITE.origin}${path(language)}`}
+        />
+      ))
+    }
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={`${SITE.origin}${xDefault}`}
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Cecilia" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${SITE.origin}${base}icon.png`} />
+    <meta property="og:image:alt" content="Cecilia" />
+    <meta name="twitter:card" content="summary" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{copy.skip}</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href={localePath(locale, base)} aria-label="Cecilia"
+        ><img src={`${base}icon.png`} width="40" height="40" alt="" />Cecilia</a
+      >
+      <nav class="section-nav" aria-label={copy.nav.features}>
+        <a href={`${sectionBase}#features`}>{copy.nav.features}</a><a
+          href={`${sectionBase}#methods`}>{copy.nav.methods}</a
+        ><a href={`${sectionBase}#beta`}>{copy.nav.beta}</a>
+      </nav>
+      <nav class="language-nav" aria-label={copy.nav.language}>
+        {
+          LOCALES.map((language) => (
+            <a
+              href={path(language)}
+              lang={language === 'pt' ? 'pt-BR' : language}
+              aria-current={language === locale ? 'page' : undefined}
+            >
+              {LANGUAGE_NAMES[language]}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href={localePath(locale, base)}
+        ><img src={`${base}icon.png`} width="32" height="32" alt="" />Cecilia</a
+      ><p>{copy.footer}</p>
+      <div class="footer-legal">
+        <a
+          data-privacy-link
+          href={policyHref}
+          aria-current={path(locale) === policyHref ? 'page' : undefined}
+          >{privacy[locale].title}</a
+        ><span>© {new Date().getFullYear()} Cecilia</span>
+      </div>
+    </footer>
+  </body>
+</html>
