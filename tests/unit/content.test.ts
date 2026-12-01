@@ -39,27 +39,31 @@ describe('complete localized product content (A1.1)', () => {
   });
   test.each(LOCALES)('%s explains current platform availability', (locale) => {
     const copy = content[locale];
-    expect(copy.beta.iosTitle).toBe('iPhone · iOS');
-    expect(copy.beta.iosBody).toContain('TestFlight');
-    expect(copy.beta.iosAction.length).toBeGreaterThan(5);
     expect(copy.beta.downloadLabel.length).toBeGreaterThan(5);
-    expect(copy.beta.iosAction).toContain('TestFlight');
-    expect(copy.beta.androidAction).toContain('Firebase');
-    expect(copy.beta.iosSetup).toContain('TestFlight');
     expect(copy.beta.androidTitle).toBe('Android');
     expect(copy.beta.androidBody).toContain('Firebase App Distribution');
-    expect(copy.beta.androidAction.length).toBeGreaterThan(5);
+    expect(copy.beta.androidAction).toContain('Firebase');
     expect(copy.beta.androidBody).not.toContain('prepar');
     expect(copy.hero.note).toContain('Android');
     expect(copy.hero.note).toContain('iPhone');
   });
+  test.each(LOCALES)(
+    '%s marks iPhone as coming soon to the App Store (A1.4)',
+    (locale) => {
+      const copy = content[locale];
+      expect(copy.beta.iosTitle).toBe('iPhone · iOS');
+      expect(copy.beta.iosSoon.length).toBeGreaterThan(5);
+      expect(copy.beta.iosBody).toContain('App Store');
+      expect(JSON.stringify(copy)).not.toContain('TestFlight');
+    }
+  );
   test('defines the public Android self-enrollment invitation once (A1.4)', () => {
     expect(SITE.androidInvite).toBe(
       'https://appdistribution.firebase.dev/i/650e791b9c851d73'
     );
   });
-  test('uses the enabled public TestFlight invitation (A1.4)', () => {
-    expect(SITE.iosInvite).toBe('https://testflight.apple.com/join/eztgqFh6');
+  test('offers no iPhone destination while iPhone is coming soon (A1.4)', () => {
+    expect(Object.values(SITE).join(' ')).not.toContain('testflight');
   });
   test('serves the custom domain at its root (A1.3)', () => {
     expect(SITE.origin).toBe('https://mariacecilia.app');

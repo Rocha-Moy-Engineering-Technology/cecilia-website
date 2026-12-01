@@ -12,11 +12,11 @@ Astro static and TypeScript, approved by the user. Cloudflare Pages hosts mariac
 
 ## Users
 
-Women trying to conceive and women seeking to avoid pregnancy through fertility awareness, including visitors testing the web, iPhone, and Android versions.
+Women trying to conceive and women seeking to avoid pregnancy through fertility awareness, including visitors testing the web and Android versions and iPhone visitors waiting for the App Store release.
 
 ## Product Purpose
 
-Explain the app's existing objective and features, and offer iPhone and Android testing immediately in the opening viewport through familiar dark download badges with the Apple and Android platform icons. iPhone testing uses the enabled public TestFlight invitation; explain installing TestFlight first, then returning to the same invitation to install Cecilia. Android testing uses the public Firebase App Distribution invitation, without a domain restriction. Visitors sign in with a Google account and follow the phone installation instructions. Keep direct web access as a secondary opening action and a full option in the detailed testing section.
+Explain the app's existing objective and features, and offer Android testing immediately in the opening viewport through a familiar dark download badge with the Android platform icon. Beside it, a same-size greyed badge with the Apple icon says iOS is coming soon and links nowhere: on 2026-12-01 the owner removed the TestFlight invitation because Apple's TestFlight service is failing for the developer account, and iPhone returns when Apple approves the App Store release. The detailed iPhone option says Cecilia is coming soon to the App Store and points iPhone visitors to the web app. Android testing uses the public Firebase App Distribution invitation, without a domain restriction. Visitors sign in with a Google account and follow the phone installation instructions. Keep direct web access as a secondary opening action and a full option in the detailed testing section.
 
 ## Capabilities and Constraints
 
@@ -32,7 +32,7 @@ The user approved extending the app's cream/plum identity, five-color cycle-ring
 
 ## Evidence on Hand
 
-Real localized compact app screenshots of both goal experiences use explicitly illustrative fixture data; the existing Chart examples come from the iOS evidence gallery. Website assets preserve these screens and label them as examples. The deployed web app address and both native invitations in logic/site.ts are verified. TestFlight holds version 1.1.0 (18), which has not passed Beta App Review yet (App Store Connect refused its submission on 2026-11-24, when the earlier approved builds 1.1.0 (16) and (17) read expired); Firebase Android offers version 1.1.0 (4), built from the same app source (released 2026-11-24). The Android invitation is scoped only to that app, with no group or domain restriction.
+Real localized compact app screenshots of both goal experiences use explicitly illustrative fixture data; the existing Chart examples come from the iOS evidence gallery. Website assets preserve these screens and label them as examples. The deployed web app address and the Android invitation in logic/site.ts are verified. The website offers no iPhone download: TestFlight submissions have been refused since 2026-11-24, and App Store version 1.1.0 awaits Apple's review; Firebase Android offers version 1.1.0 (4), built from the same app source (released 2026-11-24). The Android invitation is scoped only to that app, with no group or domain restriction.
 
 ## Accessibility & Inclusion
 
@@ -40,7 +40,7 @@ Readable contrast, keyboard navigation, semantic landmarks, descriptive image al
 
 ## Public invitation language
 
-Website navigation and the testing section explicitly invite open-test participation: “Participe do teste aberto” in Portuguese, “Join the open test” in English, and “Participa en la prueba abierta” in Spanish. Use plain “versão de teste” / “test version” / “versión de prueba” for the app versions. The poster keeps “Conheça a Cecilia” as its introduction and explicitly explains the website’s product-information and open-test purposes. Platform actions name their iPhone, Android, or web outcome and give the matching installation steps. Avoid “beta” in public-facing copy; existing technical keys, URLs and artifact filenames stay stable. Make clear that features and the experience may change.
+Website navigation and the testing section explicitly invite open-test participation: “Participe do teste aberto” in Portuguese, “Join the open test” in English, and “Participa en la prueba abierta” in Spanish. Use plain “versão de teste” / “test version” / “versión de prueba” for the app versions. The poster keeps “Conheça a Cecilia” as its introduction and explicitly explains the website’s product-information and open-test purposes. Platform actions name their Android or web outcome and give the matching installation steps; the iPhone option names its coming-soon status. Avoid “beta” in public-facing copy; existing technical keys, URLs and artifact filenames stay stable. Make clear that features and the experience may change.
 
 Keep each invitation aligned across navigation, headings, buttons, installation instructions, and marketing artifacts whenever one language changes.
 

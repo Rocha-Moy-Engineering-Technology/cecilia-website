@@ -208,8 +208,17 @@ h1 span {
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
-.download-badge:hover {
+a.download-badge:hover {
   background: #332a30;
+}
+.download-badge.is-soon {
+  border-color: #cfc4c9;
+  background: #ece5e8;
+  color: #4f4449;
+}
+.download-badge.is-soon img {
+  filter: none;
+  opacity: 0.5;
 }
 .download-badge img {
   flex: 0 0 36px;
@@ -474,9 +483,6 @@ h3 {
 .access-setup {
   max-width: 70ch;
   font-size: 16px;
-}
-.access-options .install-help {
-  font-size: 14px;
 }
 .beta-note {
   font-size: 13px;

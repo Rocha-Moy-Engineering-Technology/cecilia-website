@@ -34,15 +34,11 @@ const base = import.meta.env.BASE_URL;
       <p class="hero-body">{copy.hero.body}</p>
       <div class="hero-downloads">
         <DownloadBadge
-          platform="ios"
-          label={copy.beta.downloadLabel}
-          action={copy.beta.iosAction}
-        />
-        <DownloadBadge
           platform="android"
           label={copy.beta.downloadLabel}
           action={copy.beta.androidAction}
         />
+        <DownloadBadge platform="ios" label={copy.beta.iosSoon} />
       </div>
       <a class="web-alternative" data-web-app href={SITE.webApp}
         >{copy.hero.action}<Arrow /></a
@@ -148,16 +144,6 @@ const base = import.meta.env.BASE_URL;
     </div>
     <div class="access-options">
       <article>
-        <h3>{copy.beta.iosTitle}</h3>
-        <p>{copy.beta.iosBody}</p>
-        <DownloadBadge
-          platform="ios"
-          label={copy.beta.downloadLabel}
-          action={copy.beta.iosAction}
-        />
-        <p class="install-help" data-ios-setup>{copy.beta.iosSetup}</p>
-      </article>
-      <article>
         <h3>{copy.beta.androidTitle}</h3>
         <p>{copy.beta.androidBody}</p>
         <DownloadBadge
@@ -172,6 +158,11 @@ const base = import.meta.env.BASE_URL;
         <a class="button" data-web-app href={SITE.webApp}
           >{copy.hero.action}<Arrow /></a
         >
+      </article>
+      <article>
+        <h3>{copy.beta.iosTitle}</h3>
+        <p>{copy.beta.iosBody}</p>
+        <DownloadBadge platform="ios" label={copy.beta.iosSoon} />
       </article>
     </div>
     <p class="access-setup">{copy.beta.setup}</p>

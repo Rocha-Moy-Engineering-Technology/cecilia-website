@@ -2,6 +2,12 @@
 
 Each section records what was checked on the date in its heading and is not updated afterwards; `docs/md/PRODUCT.md` names the current releases.
 
+## December 1, 2026: iPhone marked coming soon
+
+The owner asked to keep the web app and Android live and mark iPhone as coming soon, because Apple's TestFlight service is failing for the developer account. The TestFlight invitation was removed from `logic/site.ts`, the iPhone installation steps were removed, and the iOS badge in the hero and the testing section became a same-size greyed block that is not a link, labelled "Coming soon for iOS", "Próximamente para iOS", and "Em breve para iOS". The detailed iPhone option says Cecilia is coming soon to the App Store and points iPhone visitors to the web app. Android now comes first in the hero and the testing section.
+
+The changed unit, browser, and Gherkin tests were written first; the unit run failed four cases before the implementation. The full `./sh/validate.sh github-pages` gate passed 88 tests: 59 unit, 2 adapter integration, 8 behavior, 18 browser, and 1 smoke, including the accessibility (contrast) checks on the greyed badge. Desktop and phone captures were reviewed visually; the longest label, Spanish on a 390px phone, fits. Twelve product captures were refreshed. `npm run test:coverage` measured 100% logic coverage, and `npx eslint logic state types astro.config.mjs --rule 'complexity:[error,0]' --format json` measured maximum touched-function complexity 2.
+
 ## November 29, 2026: privacy policy pages
 
 Added a privacy policy at `/en/privacy/`, `/es/privacy/`, and `/pt/privacy/`, requested by the owner for the App Store privacy policy requirement. The text states only the owner-verified facts: effective date, data controller and contact, collected data, purpose, what Cecilia does not do, service providers, security, retention and in-app deletion, rights under Brazil's General Data Protection Law (LGPD), the reused medical disclaimer, and changes. The product footer and the medical disclaimer link to the policy; the sitemap, canonical and alternate-language metadata, and language links cover all three pages. The live site redirects a no-slash locale address to its trailing-slash form with HTTP 308, so the trailing-slash addresses are canonical.

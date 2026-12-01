@@ -18,7 +18,7 @@ export const en: ProductContent = {
     positioning: 'An app for women.',
     body: 'For women trying to conceive and women seeking family planning.',
     action: 'Open the web app',
-    note: 'Test on iPhone or Android, or use your browser without installing.',
+    note: 'Test on Android, or use your browser without installing. iPhone coming soon.',
   },
   example: 'Example screens · Illustrative cycle data',
   goals: {
@@ -82,14 +82,13 @@ export const en: ProductContent = {
   beta: {
     downloadLabel: 'Download for',
     title: 'Join Cecilia’s open test.',
-    body: 'Choose how to join the open test: on iPhone, on Android, or in your browser.',
+    body: 'Choose how to join the open test: on Android or in your browser. The iPhone version is coming soon.',
     webTitle: 'In your browser',
     webBody: 'Open Cecilia now, with nothing to download or install.',
     iosTitle: 'iPhone · iOS',
-    iosBody: 'Install the iPhone test version through Apple’s TestFlight.',
-    iosAction: 'Download for iOS via TestFlight',
-    iosSetup:
-      'Open the invitation on your iPhone. If needed, install TestFlight first. Then return here and tap the same invitation again to accept the test and install Cecilia.',
+    iosBody:
+      'Cecilia for iPhone is coming soon to the App Store. Meanwhile, open the web app in your iPhone’s browser.',
+    iosSoon: 'Coming soon for',
     androidTitle: 'Android',
     androidBody:
       'Install the Android test version through Firebase App Distribution. Open the invitation, sign in with your Google account, and follow the instructions on your phone.',
