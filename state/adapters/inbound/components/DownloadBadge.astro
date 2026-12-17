@@ -4,25 +4,23 @@ import { SITE } from '../../../../logic/site';
 interface Props {
   platform: 'ios' | 'android';
   label: string;
-  action?: string;
+  action: string;
 }
 
 const { platform, label, action } = Astro.props;
-// A platform without a destination is coming soon: a greyed badge, not a link.
-const destinations: Partial<Record<Props['platform'], string>> = {
+const destinations = {
+  ios: SITE.iosAppStore,
   android: SITE.androidInvite,
 };
-const href = destinations[platform];
-const Tag = href ? 'a' : 'div';
+const markers = { ios: 'data-ios-app', android: 'data-android-invite' };
 const names = { ios: 'iOS', android: 'Android' };
-const marker = `data-${platform}-${href ? 'invite' : 'soon'}`;
 ---
 
-<Tag
-  class:list={['download-badge', { 'is-soon': !href }]}
-  href={href}
-  aria-label={href ? action : undefined}
-  {...{ [marker]: '' }}
+<a
+  class="download-badge"
+  href={destinations[platform]}
+  aria-label={action}
+  {...{ [markers[platform]]: '' }}
 >
   <img
     src={`${import.meta.env.BASE_URL}icons/${platform}.svg`}
@@ -35,4 +33,4 @@ const marker = `data-${platform}-${href ? 'invite' : 'soon'}`;
     <span class="download-label">{label}</span>
     <span class="download-platform">{names[platform]}</span>
   </span>
-</Tag>
+</a>

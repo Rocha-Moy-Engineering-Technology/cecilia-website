@@ -53,7 +53,7 @@ export interface ProductContent {
     webBody: string;
     iosTitle: string;
     iosBody: string;
-    iosSoon: string;
+    iosAction: string;
     androidTitle: string;
     androidBody: string;
     androidAction: string;

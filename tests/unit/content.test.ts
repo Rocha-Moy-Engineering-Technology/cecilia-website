@@ -48,13 +48,15 @@ describe('complete localized product content (A1.1)', () => {
     expect(copy.hero.note).toContain('iPhone');
   });
   test.each(LOCALES)(
-    '%s marks iPhone as coming soon to the App Store (A1.4)',
+    '%s offers iPhone on the App Store with no TestFlight text (A1.4)',
     (locale) => {
       const copy = content[locale];
       expect(copy.beta.iosTitle).toBe('iPhone · iOS');
-      expect(copy.beta.iosSoon.length).toBeGreaterThan(5);
       expect(copy.beta.iosBody).toContain('App Store');
+      expect(copy.beta.iosAction).toContain('App Store');
+      expect(copy.beta.iosAction.length).toBeGreaterThan(5);
       expect(JSON.stringify(copy)).not.toContain('TestFlight');
+      expect(copy.hero.note).not.toMatch(/coming soon|em breve|muy pronto/i);
     }
   );
   test('defines the public Android self-enrollment invitation once (A1.4)', () => {
@@ -62,7 +64,8 @@ describe('complete localized product content (A1.1)', () => {
       'https://appdistribution.firebase.dev/i/650e791b9c851d73'
     );
   });
-  test('offers no iPhone destination while iPhone is coming soon (A1.4)', () => {
+  test('defines the public Apple App Store destination once (A1.4)', () => {
+    expect(SITE.iosAppStore).toBe('https://apps.apple.com/app/id6824284529');
     expect(Object.values(SITE).join(' ')).not.toContain('testflight');
   });
   test('serves the custom domain at its root (A1.3)', () => {

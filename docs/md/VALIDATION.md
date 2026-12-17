@@ -2,6 +2,12 @@
 
 Each section records what was checked on the date in its heading and is not updated afterwards; `docs/md/PRODUCT.md` names the current releases.
 
+## December 17, 2026: iPhone linked to the Apple App Store
+
+Following approval and release of Cecilia on the Apple App Store (`https://apps.apple.com/app/id6824284529`, verified HTTP 200 across the United States, Brazil, and Mexico storefronts), replaced the greyed iOS coming-soon badge with an active dark App Store download link matching the Android badge, and removed the unused coming-soon styling from `global.css`. Added `iosAppStore` once in `logic/site.ts`, replaced `iosSoon` with localized `iosAction` labels in English, Spanish, and Brazilian Portuguese, and placed iPhone first in the hero badge row and detailed access options.
+
+The updated Gherkin scenario, Behavior-Driven Development (BDD) steps, unit tests, and browser tests were written first; the unit run failed four cases before the implementation. The full `./sh/validate.sh github-pages` gate passed 88 tests: 59 unit, 2 adapter integration, 8 behavior, 18 browser, and 1 smoke, including accessibility, geometry, and App Store link navigation checks. Desktop and phone captures were reviewed visually across English, Spanish, and Portuguese, and all twelve product captures plus `evidence_gallery/index.html` were refreshed. `npm run test:coverage` measured 100% logic coverage (59 tests in 289ms), and `npx eslint logic state types astro.config.mjs --rule 'complexity:[error,0]' --format json` measured maximum touched-function complexity 2 (overall codebase maximum 3). Publication to Cloudflare Pages awaits commit authorization under the workspace rule requiring committed sources before deploy.
+
 ## December 1, 2026: iPhone marked coming soon
 
 The owner asked to keep the web app and Android live and mark iPhone as coming soon, because Apple's TestFlight service is failing for the developer account. The TestFlight invitation was removed from `logic/site.ts`, the iPhone installation steps were removed, and the iOS badge in the hero and the testing section became a same-size greyed block that is not a link, labelled "Coming soon for iOS", "Próximamente para iOS", and "Em breve para iOS". The detailed iPhone option says Cecilia is coming soon to the App Store and points iPhone visitors to the web app. Android now comes first in the hero and the testing section.

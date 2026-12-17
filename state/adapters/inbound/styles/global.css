@@ -208,17 +208,8 @@ h1 span {
   text-decoration: none;
   transition: background-color 0.2s ease;
 }
-a.download-badge:hover {
+.download-badge:hover {
   background: #332a30;
-}
-.download-badge.is-soon {
-  border-color: #cfc4c9;
-  background: #ece5e8;
-  color: #4f4449;
-}
-.download-badge.is-soon img {
-  filter: none;
-  opacity: 0.5;
 }
 .download-badge img {
   flex: 0 0 36px;

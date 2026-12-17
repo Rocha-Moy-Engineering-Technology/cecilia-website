@@ -23,16 +23,15 @@ for (const locale of ['en', 'es', 'pt']) {
         const badges = page.locator('.hero .download-badge');
         await expect(badges).toHaveCount(2);
         const badgeCopy = content[locale as keyof typeof content].beta;
+        await expect(page.locator('.hero [data-ios-app]')).toHaveAccessibleName(
+          badgeCopy.iosAction
+        );
         await expect(
           page.locator('.hero [data-android-invite]')
         ).toHaveAccessibleName(badgeCopy.androidAction);
-        await expect(page.locator('.hero [data-ios-soon]')).toHaveText(
-          `${badgeCopy.iosSoon} iOS`,
-          { useInnerText: true }
-        );
         for (const [platform, kind] of [
+          ['ios', 'app'],
           ['android', 'invite'],
-          ['ios', 'soon'],
         ]) {
           const badge = page.locator(`.hero [data-${platform}-${kind}]`);
           await expect(badge.locator('img')).toHaveAttribute(
@@ -55,13 +54,14 @@ for (const locale of ['en', 'es', 'pt']) {
           'lang',
           locale === 'pt' ? 'pt-BR' : locale
         );
+        await expect(page.locator('.hero [data-ios-app]')).toHaveAttribute(
+          'href',
+          SITE.iosAppStore
+        );
         await expect(
           page.locator('.hero [data-android-invite]')
         ).toHaveAttribute('href', SITE.androidInvite);
-        await expect(page.locator('.hero [data-ios-soon]')).not.toHaveAttribute(
-          'href'
-        );
-        await expect(page.locator('.hero [data-ios-soon]')).toBeInViewport({
+        await expect(page.locator('.hero [data-ios-app]')).toBeInViewport({
           ratio: 1,
         });
         await expect(
@@ -69,6 +69,7 @@ for (const locale of ['en', 'es', 'pt']) {
         ).toBeInViewport({
           ratio: 1,
         });
+        await expect(page.locator('[data-ios-soon]')).toHaveCount(0);
         await expect(page.locator('[data-ios-setup]')).toHaveCount(0);
         // A1.6: the footer and the medical disclaimer both link to the policy.
         const policyLinks = page.locator('[data-privacy-link]');
@@ -138,15 +139,17 @@ test('A1.2 root selects the first supported browser language', async ({
   });
 });
 
-// CECILIA-WEB-BDD-001 / SDOC A1.4: iPhone is coming soon, so its badge leads nowhere.
-test('A1.4 the iPhone badge is marked coming soon and is not a link', async ({
+// CECILIA-WEB-BDD-001 / SDOC A1.4: iPhone downloads directly from the Apple App Store.
+test('A1.4 the iPhone action opens the Apple App Store listing', async ({
   page,
 }) => {
   await withRuntime(async ({ baseURL }) => {
+    await page.route(SITE.iosAppStore, (route) =>
+      route.fulfill({ body: 'Cecilia on the Apple App Store' })
+    );
     await page.goto(`${baseURL}/en/`);
-    const before = page.url();
-    await page.locator('.hero [data-ios-soon]').click();
-    await expect(page).toHaveURL(before);
+    await page.locator('.hero [data-ios-app]').click();
+    await expect(page).toHaveURL(SITE.iosAppStore);
     await expect(page.locator('a[href*="testflight"]')).toHaveCount(0);
   });
 });
